@@ -16,3 +16,8 @@ concurrency:
 jobs:
   rust:
     uses: veraison/ci/.github/workflows/rust.yml@main
+
+  measurements-log:
+    uses: veraison/ci/.github/workflows/rust.yml@main
+    with:
+      working-directory: measurements-log

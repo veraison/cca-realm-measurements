@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 #![allow(non_camel_case_types)]
+use cca_measurements_log::EventLogParser;
 /// Build a fake event log to perform tests
-use cca_realm_measurements::{EventLogParser, Realm};
+use cca_realm_measurements::Realm;
 use uefi_eventlog::EventType;
 use wincode::{serialize, SchemaWrite};
 

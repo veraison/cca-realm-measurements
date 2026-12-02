@@ -1,5 +1,0 @@
-# Repo specific changes to the deny.toml
-[sources]
-allow-git = [
-    "https://github.com/jpbrucker/uefi-eventlog-rs.git",
-]
