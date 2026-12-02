@@ -16,3 +16,9 @@ concurrency:
 jobs:
   rust:
     uses: veraison/ci/.github/workflows/rust.yml@main
+
+  measurements-log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --manifest-path measurements-log/Cargo.toml --locked

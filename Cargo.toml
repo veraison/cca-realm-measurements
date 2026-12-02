@@ -1,4 +1,5 @@
 [workspace]
+exclude = ["measurements-log"]
 
 [workspace.package]
 authors = ["Jean-Philippe Brucker <jean-philippe@linaro.org>"]
@@ -37,10 +38,7 @@ serde_json = { version = "1.0.114" }
 base64 = "0.22.1"
 log = "0.4.22"
 stderrlog = "0.6.0"
-byteorder = "1.5.0"
 memmap2 = "0.9.5"
-uefi-eventlog = { git = "https://github.com/jpbrucker/uefi-eventlog-rs.git" }
-fallible-iterator = "0.3.0"
 serde.workspace = true
 thiserror.workspace = true
 flate2 = { version = "1.1.2", default-features = false, features = ["zlib-ng-compat"] }
