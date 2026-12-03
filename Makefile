@@ -27,6 +27,7 @@ TESTS += clippy-tests
 
 run-tests:
 	cargo test --workspace -- --nocapture
+	cargo test --manifest-path measurements-log/Cargo.toml --locked -- --nocapture
 TESTS += run-tests
 
 doc:

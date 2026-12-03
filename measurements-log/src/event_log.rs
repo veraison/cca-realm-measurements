@@ -12,17 +12,14 @@ use std::sync::{Arc, RwLock};
 use thiserror::Error;
 use uefi_eventlog::{parsed::ParsedEventData, Event, EventType, ParseSettings, Parser};
 
+use cca_realm_measurements::{
+    kvmtool, qemu,
+    realm::{Realm, RealmError, RealmParams},
+    vmm::{BlobStorage, DTBGenerator, VmmError},
+};
 use cca_rmm::{
     RmiHashAlgorithm, RmiRealmFlags, RmiRecCreateFlags, RmiRecParams, RmmError,
 };
-
-use crate::fdt::DTBGenerator;
-use crate::kvmtool;
-use crate::qemu;
-use crate::realm::{Realm, RealmError};
-use crate::realm_params::RealmParams;
-use crate::utils::buf_to_hex_str;
-use crate::vmm::{BlobStorage, VmmError};
 
 #[derive(Debug, Error)]
 #[allow(missing_docs)]
@@ -99,6 +96,13 @@ const VM_VERSION_SIGNATURE: &[u8] = "VM VERSION\0\0\0\0\0\0".as_bytes();
 const KVMTOOL_NAME: &[u8] = "kvmtool".as_bytes();
 const QEMU_NAME: &[u8] = "QEMU".as_bytes();
 
+fn buf_to_hex_str(b: &[u8]) -> String {
+    b.iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<Vec<String>>()
+        .join("")
+}
+
 // Return the file content as String, and its absolute dirname
 fn file_content_and_parent(filename: &str) -> Result<(String, PathBuf)> {
     let path = Path::new(filename);
@@ -167,8 +171,9 @@ impl MeasurementImages {
 /// MeasurementImages that can be shared between threads
 type SharedMeasurementImages = Arc<RwLock<MeasurementImages>>;
 
-// Needed by TcgEventLog::Debug
-impl std::fmt::Debug for dyn DTBGenerator {
+struct DynDTBGenerator(Box<dyn DTBGenerator>);
+
+impl std::fmt::Debug for DynDTBGenerator {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "DTBGenerator")
     }
@@ -182,7 +187,7 @@ struct TcgEventLog<'a> {
     second_pass: bool,
 
     realm_params: Option<RealmParams>,
-    dtb_generator: Option<Box<dyn DTBGenerator>>,
+    dtb_generator: Option<DynDTBGenerator>,
 
     missing_dtb: Option<Vec<u8>>,
     initrd: Option<(u64, u64)>,
@@ -467,7 +472,7 @@ impl<'a> TcgEventLog<'a> {
         gen.set_its(true); // TODO
         gen.set_bootargs(Some("console=hvc0")); // TODO
 
-        self.dtb_generator = Some(gen);
+        self.dtb_generator = Some(DynDTBGenerator(gen));
         Ok(())
     }
 
@@ -520,7 +525,7 @@ impl<'a> TcgEventLog<'a> {
             return Ok(());
         };
 
-        let Some(gen) = &mut self.dtb_generator else {
+        let Some(DynDTBGenerator(gen)) = &mut self.dtb_generator else {
             return Ok(());
         };
 
@@ -594,7 +599,7 @@ impl<'a> TcgEventLog<'a> {
 ///
 /// # Examples
 ///
-/// To simply parse one log, see the main library example.
+/// To simply parse one log, see the crate-level example.
 ///
 /// For verifiers, the recommended usage is to create one EventLogParser
 /// instance containing reference images. Then for each verification create a
@@ -604,7 +609,8 @@ impl<'a> TcgEventLog<'a> {
 /// ```
 /// use std::thread;
 /// use std::sync::Arc;
-/// use cca_realm_measurements::{Realm, MeasurementImages, EventLogParser};
+/// use cca_realm_measurements::Realm;
+/// use cca_measurements_log::{MeasurementImages, EventLogParser};
 ///
 /// let mut parser = EventLogParser::new();
 /// // [...setup parser config...]

@@ -31,9 +31,5 @@ allow = [
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-git = [
-    "https://github.com/jpbrucker/uefi-eventlog-rs.git"
-]
-
 [sources.allow-org]
 github = ["veraison"]

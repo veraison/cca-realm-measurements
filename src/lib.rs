@@ -3,9 +3,7 @@
 //
 //! Compute the Realm Initial and Extensible Measurements for Arm CCA.
 //!
-//! This project provides tools to compute the measurements of a Realm. Two
-//! modes are supported: pre-computation of reference values and runtime
-//! computation using an event log.
+//! This project provides tools to compute the measurements of a Realm.
 //!
 //! # Reference values provisioning
 //!
@@ -32,35 +30,6 @@
 //!     ...
 //! ```
 //!
-//! # Event log parsing
-//!
-//! Parse an event log describing the different steps taken by the VMM and
-//! boot loaders, and reconstruct the RIM and REM. This can be used by a
-//! verifier to construct the reference values dynamically.
-//!
-//! Example
-//! ```rust,no_run
-//! use std::fs;
-//! use cca_realm_measurements::{Realm, EventLogParser, MeasurementImages};
-//!
-//! // Collect the digests of images loaded into the Realm with:
-//! // # sha256sum /path/to/image/dir/* > /tmp/images.digests
-//! let images = MeasurementImages::from_checksums("/tmp/images.digests")
-//!     .unwrap();
-//!
-//! // Obtain the raw event log from a running Realm:
-//! let raw_tcg_log = fs::read("/sys/kernel/tsm/ccel").unwrap();
-//!
-//! let mut realm = Realm::new();
-//!
-//! EventLogParser::new()
-//!     .images(images)
-//!     .parse_tcg_log(&raw_tcg_log, &mut realm);
-//!
-//! // If everything went well, display the RIM and REMs:
-//! println!("Measurements: {:?}", realm.measurements);
-//! ```
-//!
 //! # About RIM and REM
 //!
 //! A Realm is a confidential computing environment within the Arm Confidential
@@ -75,14 +44,11 @@
 //! [RMM]: https://developer.arm.com/documentation/den0137/1-0rel0/
 
 #![warn(missing_docs)]
-/// Parse an event log and construct the reference values
-pub mod event_log;
 /// Simulate realm initialization to calculate the reference values
 pub mod realm;
 /// VMM tools
 pub mod vmm;
 
-pub use event_log::{EventLogParser, MeasurementImages};
 pub use realm::Realm;
 
 // mod realm re-exports these

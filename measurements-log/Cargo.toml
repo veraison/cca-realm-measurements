@@ -1,0 +1,26 @@
+[workspace]
+
+[package]
+name = "cca-measurements-log"
+description = "Reconstruct Arm CCA Realm measurements from event logs"
+version = "0.1.0"
+authors = ["Jean-Philippe Brucker <jean-philippe.brucker@arm.com>"]
+repository = "https://github.com/veraison/cca-realm-measurements.git"
+keywords = ["arm", "cca", "realm", "attestation", "confidential"]
+categories = ["virtualization"]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+cca-realm-measurements = { version = "0.1.0", path = ".." }
+cca-rmm = { version = "0.1.0", path = "../rmm" }
+byteorder = "1.5.0"
+clap = { version = "4.5.1", features = ["derive"] }
+fallible-iterator = "0.3.0"
+log = "0.4.22"
+stderrlog = "0.6.0"
+thiserror = "2.0.21"
+uefi-eventlog = { git = "https://github.com/jpbrucker/uefi-eventlog-rs.git" }
+
+[dev-dependencies]
+wincode = { version = "0.6.3", features = ["derive"] }

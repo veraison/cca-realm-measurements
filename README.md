@@ -79,9 +79,9 @@ A config file gen-run-vmm.cfg for this script could be:
 Event log
 ---------
 
-The event_log library parses a TCG event log to construct the reference values.
-See [the doc](docs/measurement-log.md), [examples](examples/event_log.rs) and
-the [rust documentation](src/lib.rs) for this library.
+The [`cca-measurements-log`][log-readme] crate parses a TCG event log to
+reconstruct the RIM and REM values. Its README covers the command and library
+API. The [measurement log document][log-format] describes the format.
 
 
 Realm token
@@ -144,3 +144,5 @@ independently from the Realm environment.
 
 [cocli]: https://github.com/veraison/corim/tree/main/cocli
 [veraison]: https://github.com/veraison/services
+[log-readme]: https://github.com/veraison/cca-realm-measurements/blob/main/measurements-log/README.md
+[log-format]: https://github.com/veraison/cca-realm-measurements/blob/main/measurements-log/docs/measurement-log.md

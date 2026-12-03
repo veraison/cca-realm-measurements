@@ -4,7 +4,8 @@
 use clap::Parser;
 use std::fs;
 
-use cca_realm_measurements::{EventLogParser, MeasurementImages, Realm};
+use cca_measurements_log::{EventLogParser, MeasurementImages};
+use cca_realm_measurements::Realm;
 
 #[derive(Debug, Parser)]
 /// Parse an event log, try to construct the reference values
